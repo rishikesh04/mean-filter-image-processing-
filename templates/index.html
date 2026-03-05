@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mean Filter Image Processor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Inter", sans-serif;
+}
+
+body{
+background:#f5f6f8;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.container{
+background:white;
+width:900px;
+max-width:95%;
+padding:35px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.06);
+text-align:center;
+}
+
+h1{
+font-size:26px;
+color:#222;
+margin-bottom:5px;
+}
+
+.subtitle{
+color:#777;
+font-size:14px;
+margin-bottom:25px;
+}
+
+.upload-box{
+border:1.5px dashed #d0d0d0;
+padding:20px;
+border-radius:8px;
+transition:0.2s;
+}
+
+.upload-box:hover{
+border-color:#333;
+background:#fafafa;
+}
+
+input[type=file]{
+margin-top:8px;
+}
+
+.buttons{
+margin-top:18px;
+display:flex;
+justify-content:center;
+gap:12px;
+}
+
+button{
+padding:9px 20px;
+border:none;
+background:#111;
+color:white;
+font-size:14px;
+border-radius:6px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#333;
+}
+
+.reset-btn{
+background:#e5e5e5;
+color:#333;
+}
+
+.reset-btn:hover{
+background:#d5d5d5;
+}
+
+.download-btn{
+background:#dcdcdc;
+color:#333;
+}
+
+.download-btn:hover{
+background:#cfcfcf;
+}
+
+.images{
+display:flex;
+gap:20px;
+margin-top:30px;
+justify-content:center;
+}
+
+.image-card{
+flex:1;
+max-width:350px;
+}
+
+.image-card h3{
+font-size:15px;
+margin-bottom:8px;
+color:#333;
+}
+
+.image-card img{
+width:100%;
+max-height:250px;
+object-fit:contain;
+border-radius:8px;
+border:1px solid #eee;
+}
+
+footer{
+margin-top:20px;
+font-size:13px;
+color:#777;
+}
+
+footer span{
+color:#111;
+font-weight:500;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mean Filter Image Processing</h1>
+<p class="subtitle">Upload an image and apply spatial mean filtering</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="upload-box">
+<p>Select an image</p>
+<input type="file" name="image" required>
+</div>
+
+<div class="buttons">
+
+<button type="submit">Apply Filter</button>
+
+<button type="button" class="reset-btn" onclick="window.location.href='/'">
+Reset
+</button>
+
+{% if input_image %}
+<a href="{{ url_for('static', filename='uploads/output.png') }}" download>
+<button type="button" class="download-btn">
+Download
+</button>
+</a>
+{% endif %}
+
+</div>
+
+</form>
+
+{% if input_image %}
+
+<div class="images">
+
+<div class="image-card">
+<h3>Before</h3>
+<img src="{{ url_for('static', filename='uploads/' + input_image) }}">
+</div>
+
+<div class="image-card">
+<h3>After</h3>
+<img src="{{ url_for('static', filename='uploads/output.png') }}">
+
+<br><br>
+
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<footer>
+Made by <span>Rishikesh</span>
+</footer>
+
+</body>
+</html>
