@@ -1,5 +1,4 @@
-Here is a **complete README you can paste directly into `README.md`**.
-It also fixes the **image display issue** and shows **Before → After side-by-side** using a table (works properly on GitHub).
+
 
 ---
 
